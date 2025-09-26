@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - Sistem Informasi Perpustakaan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="app-body">
+
+<div class="wrapper">
+    <aside id="sidebar">
+        <div class="sidebar-header"><i class="fas fa-book-reader"></i><h3>Perpus Kampus</h3></div>
+        <ul class="sidebar-nav">
+            <li class="sidebar-item"><a href="index.html" class="sidebar-link"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+            <li class="sidebar-title">Sirkulasi</li>
+            <li class="sidebar-item"><a href="transaksi.html" class="sidebar-link"><i class="fas fa-exchange-alt"></i><span>Transaksi</span></a></li>
+            <li class="sidebar-item"><a href="peminjaman-terlambat.html" class="sidebar-link"><i class="fas fa-exclamation-triangle"></i><span>Peminjaman Terlambat</span></a></li>
+            <li class="sidebar-item"><a href="manajemen-denda.html" class="sidebar-link"><i class="fas fa-money-bill"></i><span>Manajemen Denda</span></a></li>
+            <li class="sidebar-title">Master Data</li>
+            <li class="sidebar-item"><a href="katalog.html" class="sidebar-link"><i class="fas fa-book"></i><span>Manajemen Katalog</span></a></li>
+            <li class="sidebar-item"><a href="manajemen-anggota.html" class="sidebar-link"><i class="fas fa-users"></i><span>Manajemen Anggota</span></a></li>
+            <li class="sidebar-title">Lainnya</li>
+            <li class="sidebar-item active"><a href="laporan.html" class="sidebar-link"><i class="fas fa-file-alt"></i><span>Laporan</span></a></li>
+            <li class="sidebar-item"><a href="pengaturan.html" class="sidebar-link"><i class="fas fa-cog"></i><span>Pengaturan</span></a></li>
+            <li class="sidebar-item"><a href="login.html" class="sidebar-link"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a></li>
+        </ul>
+    </aside>
+    <div class="sidebar-overlay"></div>
+    
+    <div id="main-content">
+        <header id="header">
+            <button class="btn d-lg-none" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+            <h5 class="header-title d-none d-md-block">Laporan</h5>
+            <<div class="ms-auto d-flex align-items-center">
+                <div class="dropdown">
+                    <button class="btn btn-light notification-bell" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-bell"></i><span class="badge bg-danger">2</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                        <h6 class="dropdown-header">Notifikasi Baru</h6>
+                        <a class="dropdown-item notification-item" href="#"><i class="fas fa-exclamation-triangle text-warning"></i><div><p>1 Peminjaman Terlambat</p><small>Budi Santoso</small></div></a>
+                        <a class="dropdown-item notification-item" href="#"><i class="fas fa-box-open text-danger"></i><div><p>Stok Buku Habis</p><small>Dasar-dasar Pemrograman</small></div></a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-center small" href="#">Lihat Semua Notifikasi</a>
+                    </div>
+                </div>
+                <div class="dropdown ms-3"><a href="#" class="user-dropdown" data-bs-toggle="dropdown"><img src="https://i.pravatar.cc/150?u=admin" alt="User"><span>Admin</span></a><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#">Logout</a></li></ul></div>
+            </div>
+        </header>
+
+        <main class="content-area container-fluid">
+            <div class="page-controls d-flex flex-wrap justify-content-between align-items-center mb-4">
+                <h2 class="page-title mb-0">Laporan Sirkulasi</h2>
+                <div class="d-flex align-items-center mt-3 mt-md-0">
+                    <div id="reportrange" class="form-control me-3"><i class="fa fa-calendar"></i>&nbsp;<span></span> <i class="fa fa-caret-down"></i></div>
+                    <button class="btn btn-outline-success"><i class="fas fa-file-excel me-2"></i>Ekspor</button>
+                </div>
+            </div>
+            
+            <div class="row g-4 mb-4">
+                <div class="col-lg-3 col-md-6"><div class="kpi-card"><p>Total Peminjaman</p><h3>2,540</h3></div></div>
+                <div class="col-lg-3 col-md-6"><div class="kpi-card"><p>Total Pengembalian</p><h3>2,120</h3></div></div>
+                <div class="col-lg-3 col-md-6"><div class="kpi-card"><p>Total Denda</p><h3>Rp 1.250.000</h3></div></div>
+                <div class="col-lg-3 col-md-6"><div class="kpi-card"><p>Buku Terpopuler</p><h5>Dasar Pemrograman</h5></div></div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-lg-7"><div class="card dashboard-card h-100"><div class="card-header"><h6>Tren Sirkulasi (Peminjaman vs Pengembalian)</h6></div><div class="card-body"><canvas id="sirkulasiChart"></canvas></div></div></div>
+                <div class="col-lg-5"><div class="card dashboard-card h-100"><div class="card-header"><h6>Anggota Paling Aktif</h6></div><div class="card-body"><canvas id="anggotaAktifChart"></canvas></div></div></div>
+            </div>
+
+            <div class="card dashboard-card">
+                <div class="card-header"><h6>Rincian Transaksi Periode Ini</h6></div>
+                <div class="card-body"><table id="laporanTable" class="table table-hover" style="width:100%"><thead><tr><th>ID</th><th>Tanggal</th><th>Anggota</th><th>Jenis</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
